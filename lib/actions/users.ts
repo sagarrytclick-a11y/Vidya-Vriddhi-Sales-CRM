@@ -2,7 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/session";
-import { createUser, toggleUserActive, updateUser } from "@/lib/services/users";
+import {
+  createUser,
+  deleteUser,
+  toggleUserActive,
+  updateUser,
+} from "@/lib/services/users";
 import { errorMessage, isServiceError } from "@/lib/services/errors";
 import type {
   ActionResult,
@@ -106,6 +111,31 @@ export async function updateUserIncentiveAction(
   } catch (error) {
     if (!isServiceError(error)) {
       console.error("Update incentive failed:", error);
+    }
+
+    return { ok: false, error: errorMessage(error) };
+  }
+}
+
+export async function removeUserAction(userId: string): Promise<ActionResult> {
+  try {
+    const actor = await currentUserOrThrow();
+    const parsed = objectIdSchema.safeParse(userId);
+
+    if (!parsed.success) {
+      return { ok: false, error: "Invalid user." };
+    }
+
+    await deleteUser(actor, parsed.data);
+    revalidatePath("/dashboard/team");
+    revalidatePath("/dashboard/leads");
+    revalidatePath("/dashboard/analytics");
+    revalidatePath("/dashboard");
+
+    return { ok: true, message: "User removed." };
+  } catch (error) {
+    if (!isServiceError(error)) {
+      console.error("Remove user failed:", error);
     }
 
     return { ok: false, error: errorMessage(error) };

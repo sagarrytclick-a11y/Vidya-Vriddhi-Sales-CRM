@@ -143,6 +143,51 @@ export async function updateUser(
   await target.save();
 }
 
+/**
+ * Permanently remove a user. Super admins only. Their assigned leads are
+ * unassigned; historical references (notes, calls, payments, status changes)
+ * keep the user id and render as "Team member".
+ */
+export async function deleteUser(
+  actor: SessionUser,
+  userId: string,
+): Promise<void> {
+  assertAdmin(actor);
+
+  if (actor.role !== "SUPER_ADMIN") {
+    throw new ServiceError("Only a super admin can remove users.", 403);
+  }
+
+  if (!Types.ObjectId.isValid(userId)) {
+    throw new ServiceError("Invalid user id.", 400);
+  }
+
+  if (userId === actor.id) {
+    throw new ServiceError("You cannot remove your own account.", 400);
+  }
+
+  await connectToDatabase();
+
+  const target = await User.findById(userId).select("role");
+
+  if (!target) {
+    throw new ServiceError("User not found.", 404);
+  }
+
+  if (target._id.toString() === actor.id) {
+    throw new ServiceError("You cannot remove your own account.", 400);
+  }
+
+  assertCanManageTarget(actor, target.role);
+
+  await Lead.updateMany(
+    { assignedTo: target._id },
+    { $set: { assignedTo: null } },
+  );
+
+  await User.deleteOne({ _id: target._id });
+}
+
 export async function toggleUserActive(
   actor: SessionUser,
   userId: string,

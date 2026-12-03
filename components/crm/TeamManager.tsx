@@ -11,12 +11,14 @@ import {
   Power,
   Save,
   ShieldCheck,
+  Trash2,
   UserPlus,
   XCircle,
 } from "lucide-react";
 import { Modal } from "@/components/crm/Modal";
 import {
   createUserAction,
+  removeUserAction,
   toggleUserActiveAction,
   updateUserIncentiveAction,
 } from "@/lib/actions/users";
@@ -43,11 +45,13 @@ function UserRow({
   currentUser,
   onResult,
   onRequestDeactivate,
+  onRequestRemove,
 }: {
   account: UserWithStats;
   currentUser: SessionUser;
   onResult: (result: ActionResult) => void;
   onRequestDeactivate: (account: UserWithStats) => void;
+  onRequestRemove: (account: UserWithStats) => void;
 }) {
   const [pending, startTransition] = useTransition();
   const router = useRouter();
@@ -57,6 +61,7 @@ function UserRow({
     (currentUser.role === "SUPER_ADMIN" || account.role === "SALES_EXEC");
   const isSalesRep = account.role === "SALES_EXEC";
   const canEditIncentive = currentUser.role === "SUPER_ADMIN";
+  const canRemove = currentUser.role === "SUPER_ADMIN" && !isSelf;
   const [rate, setRate] = useState(String(account.incentiveRate ?? 0));
   const [incentiveOn, setIncentiveOn] = useState(account.incentiveEnabled);
   const [rateError, setRateError] = useState("");
@@ -262,7 +267,7 @@ function UserRow({
         </div>
       </td>
       <td className="table-cell">
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-1.5">
           <button
             type="button"
             onClick={handleToggle}
@@ -283,6 +288,18 @@ function UserRow({
           >
             <Power className="h-3.5 w-3.5" />
           </button>
+          {canRemove ? (
+            <button
+              type="button"
+              onClick={() => onRequestRemove(account)}
+              disabled={pending}
+              className="icon-btn hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+              title={`Remove ${account.name}`}
+              aria-label={`Remove ${account.name}`}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
         </div>
       </td>
     </tr>
@@ -306,6 +323,9 @@ export function TeamManager({
   const [deactivateTarget, setDeactivateTarget] =
     useState<UserWithStats | null>(null);
   const [deactivatePending, startDeactivate] = useTransition();
+  const [removeTarget, setRemoveTarget] =
+    useState<UserWithStats | null>(null);
+  const [removePending, startRemove] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -332,6 +352,20 @@ export function TeamManager({
 
       if (result.ok) {
         setDeactivateTarget(null);
+        router.refresh();
+      }
+    });
+  }
+
+  function confirmRemove() {
+    if (!removeTarget) return;
+
+    startRemove(async () => {
+      const result = await removeUserAction(removeTarget.id);
+      setToast(result);
+
+      if (result.ok) {
+        setRemoveTarget(null);
         router.refresh();
       }
     });
@@ -374,6 +408,7 @@ export function TeamManager({
                   currentUser={currentUser}
                   onResult={setToast}
                   onRequestDeactivate={setDeactivateTarget}
+                  onRequestRemove={setRemoveTarget}
                 />
               ))}
             </tbody>
@@ -569,6 +604,54 @@ export function TeamManager({
           <p className="text-xs leading-5 text-slate-500">
             Reassign those leads first from the All leads page if you want them
             to keep working. You can reactivate the account any time.
+          </p>
+        </div>
+      </Modal>
+
+      <Modal
+        open={Boolean(removeTarget)}
+        onClose={() => {
+          if (!removePending) setRemoveTarget(null);
+        }}
+        title={`Remove ${removeTarget?.name ?? "this user"}?`}
+        description="This permanently deletes their account. This cannot be undone."
+        size="sm"
+        footer={
+          <div className="flex w-full items-center justify-end gap-2">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setRemoveTarget(null)}
+              disabled={removePending}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn-danger"
+              onClick={confirmRemove}
+              disabled={removePending}
+            >
+              <Trash2 className="h-4 w-4" />
+              {removePending ? "Removing…" : "Remove user"}
+            </button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>
+              {removeTarget?.leadsAssigned === 1
+                ? "Their 1 assigned lead"
+                : `Their ${removeTarget?.leadsAssigned ?? 0} assigned leads`}{" "}
+              will become unassigned. Notes, calls, payments, and status history
+              on leads are kept.
+            </p>
+          </div>
+          <p className="text-xs leading-5 text-slate-500">
+            You can no longer reactivate this account. Consider deactivating
+            instead if you just want to block sign-in.
           </p>
         </div>
       </Modal>

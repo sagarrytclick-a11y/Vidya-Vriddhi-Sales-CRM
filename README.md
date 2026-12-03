@@ -279,6 +279,7 @@ Sections: `summary`, `reps`, `leads`, `all`.
 | Create sales reps                   |      ✓      |   ✓   |     —      |
 | Create/manage admins                |      ✓      |   —   |     —      |
 | Deactivate accounts                 |      ✓      | reps  |     —      |
+| Remove (permanently delete) users   |      ✓      |   —   |     —      |
 
 Sales execs are scoped in the data layer and service layer — not just the UI. A rep requesting another rep's lead receives a `404`.
 
@@ -500,6 +501,7 @@ All routes return `{ "data": ... }` on success and `{ "error": "..." }` on failu
 | `GET`    | `/api/users`             | admin             | List users with lead and call counts.          |
 | `POST`   | `/api/users`             | admin             | Create a user.                                 |
 | `PATCH`  | `/api/users/:id`         | admin             | Update name, role, or active state.            |
+| `DELETE` | `/api/users/:id`         | super admin       | Permanently remove a user; unassigns their leads. |
 | `GET`    | `/api/analytics`         | admin             | Org-wide analytics and rep performance.        |
 
 **Lead list query parameters:** `q`, `status`, `assigned` (`unassigned` or a user id), `category`, `source`, `payment` (`UNPAID` | `PARTIAL` | `PAID`), `page`, `limit` (max 100).
@@ -581,6 +583,7 @@ Used by the UI; all are `"use server"` and re-validate the session server-side.
 - **Deactivating a rep** immediately blocks sign-in and unassigns all of their leads so they can be redistributed.
 - **Deleting leads is admin-only and always confirmed.** The trash icon on a lead row (or the bulk "Delete" button after selecting leads) opens an "Are you sure?" dialog that warns the lead and its notes, call logs, status history, and payments will be permanently removed. Mark a lead `Lost` instead if history should be kept.
 - **Admins can only manage sales reps.** Only a `SUPER_ADMIN` can create or change `ADMIN` / `SUPER_ADMIN` accounts, change roles, or deactivate an admin.
+- **Removing a user is super-admin only.** Permanently deletes the account (cannot remove yourself); assigned leads are unassigned, while notes, calls, payments, and status history on leads are kept. `DELETE /api/users/:id`.
 - **Incentive settings are super-admin only.** Only a `SUPER_ADMIN` can change a rep's incentive rate or switch incentives on/off; admins created by a super admin start with incentives off until enabled.
 - **Status changes** to anything other than `FOLLOW_UP` clear `followUpDate`.
 - **Logging a call** appends to `callLogs`, updates the lead status, optionally sets a follow-up date, and can attach a note in one step.

@@ -6,7 +6,7 @@ import {
   requireApiAdmin,
   requireApiUser,
 } from "@/lib/api";
-import { updateUser } from "@/lib/services/users";
+import { deleteUser, updateUser } from "@/lib/services/users";
 import { updateUserSchema } from "@/lib/validators";
 
 export async function PATCH(
@@ -32,6 +32,23 @@ export async function PATCH(
 
   try {
     await updateUser(auth.user, id, parsed.data);
+    return jsonData({ ok: true });
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+export async function DELETE(
+  _request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const auth = await requireApiUser();
+  if (!auth.user) return auth.response;
+
+  const { id } = await context.params;
+
+  try {
+    await deleteUser(auth.user, id);
     return jsonData({ ok: true });
   } catch (error) {
     return handleApiError(error);
