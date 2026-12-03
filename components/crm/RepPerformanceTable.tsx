@@ -52,8 +52,6 @@ export function RepPerformanceTable({ reps }: { reps: RepPerformance[] }) {
             <th className="table-head text-right">Calls (week)</th>
             <th className="table-head text-right">Connected</th>
             <th className="table-head text-right">Unique leads</th>
-            <th className="table-head text-right">Meetings</th>
-            <th className="table-head text-right">Proposals</th>
             <th className="table-head text-right">Converted</th>
             <th className="table-head text-right">Conv. rate</th>
             <th className="table-head text-right">Collected</th>
@@ -108,8 +106,6 @@ export function RepPerformanceTable({ reps }: { reps: RepPerformance[] }) {
                 <td className="table-cell text-right">
                   {rep.uniqueLeadsCalledThisWeek}
                 </td>
-                <td className="table-cell text-right">{rep.meetings}</td>
-                <td className="table-cell text-right">{rep.proposals}</td>
                 <td className="table-cell text-right font-medium text-slate-900">
                   {rep.converted}
                 </td>

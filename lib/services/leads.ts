@@ -253,7 +253,7 @@ function assertPaymentStage(status: LeadStatus): void {
     !(PAYMENT_ELIGIBLE_STATUSES as readonly LeadStatus[]).includes(status)
   ) {
     throw new ServiceError(
-      "Payments can be recorded after the developer meeting. Move this lead to Meeting, Proposal, or Converted first.",
+      "Payments can be recorded once the lead is Converted.",
       400,
     );
   }

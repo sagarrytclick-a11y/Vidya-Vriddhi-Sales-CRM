@@ -67,7 +67,7 @@ export default async function AnalyticsPage() {
           hint="Advanced stage, zero call logs"
           icon={ShieldAlert}
           tone="rose"
-          href="/dashboard/leads?status=CONTACTED"
+          href="/dashboard/leads?status=INTERESTED"
         />
         <StatCard
           label="Manual stage changes"

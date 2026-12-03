@@ -9,7 +9,7 @@ export type AttentionFilter =
   | "hot"
   | "missed";
 
-const OPEN_STATUSES = ["NEW", "CONTACTED", "FOLLOW_UP", "MEETING", "PROPOSAL"] as const;
+const OPEN_STATUSES = ["NEW", "NOT_PICKING_CALL", "INTERESTED", "FOLLOW_UP"] as const;
 
 function daysAgo(days: number) {
   return new Date(Date.now() - days * 24 * 60 * 60 * 1000);
@@ -39,21 +39,10 @@ export function attentionFilter(kind: AttentionFilter): QueryFilter<ILead> {
     case "callback":
       return { lastCallResult: "Callback requested" };
     case "hot":
-      return { status: { $in: ["MEETING", "PROPOSAL"] } };
+      return { status: { $in: ["INTERESTED"] } };
     case "missed": {
-      const oneDayAgo = daysAgo(1);
-      const sevenDaysAgo = daysAgo(7);
       return {
         $or: [
-          {
-            status: { $in: ["MEETING", "PROPOSAL"] },
-            $or: [{ lastCalledAt: { $lt: oneDayAgo } }, { lastCalledAt: null }],
-          },
-          { status: "MEETING", followUpDate: null },
-          {
-            status: "PROPOSAL",
-            $or: [{ lastCalledAt: { $lt: sevenDaysAgo } }, { lastCalledAt: null }],
-          },
           {
             $expr: {
               $and: [

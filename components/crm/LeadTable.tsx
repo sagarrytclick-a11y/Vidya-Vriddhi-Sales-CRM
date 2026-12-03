@@ -92,7 +92,7 @@ export function LeadTable({
   const [deleteLeadId, setDeleteLeadId] = useState<string | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deletePending, startDelete] = useTransition();
-  const [bulkStatus, setBulkStatus] = useState<LeadStatus>("CONTACTED");
+  const [bulkStatus, setBulkStatus] = useState<LeadStatus>("FOLLOW_UP");
   const [bulkFollowUpDate, setBulkFollowUpDate] = useState("");
   const [bulkStatusPending, startBulkStatus] = useTransition();
   const [bulkFollowUpPending, startBulkFollowUp] = useTransition();

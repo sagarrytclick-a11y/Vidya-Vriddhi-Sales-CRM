@@ -35,8 +35,6 @@ interface AssignmentRow {
   _id: Types.ObjectId | null;
   leadsAssigned: number;
   converted: number;
-  meetings: number;
-  proposals: number;
   followUpsToday: number;
   followUpsOverdue: number;
   contactedWithoutCall: number;
@@ -143,12 +141,6 @@ async function assignmentRows(): Promise<AssignmentRow[]> {
         converted: {
           $sum: { $cond: [{ $eq: ["$status", "CONVERTED"] }, 1, 0] },
         },
-        meetings: {
-          $sum: { $cond: [{ $eq: ["$status", "MEETING"] }, 1, 0] },
-        },
-        proposals: {
-          $sum: { $cond: [{ $eq: ["$status", "PROPOSAL"] }, 1, 0] },
-        },
         followUpsToday: {
           $sum: {
             $cond: [
@@ -188,7 +180,7 @@ async function assignmentRows(): Promise<AssignmentRow[]> {
                   {
                     $in: [
                       "$status",
-                      ["CONTACTED", "FOLLOW_UP", "MEETING", "PROPOSAL", "CONVERTED"],
+                      ["INTERESTED", "FOLLOW_UP", "CONVERTED"],
                     ],
                   },
                   { $eq: [{ $size: { $ifNull: ["$callLogs", []] } }, 0] },
@@ -396,8 +388,6 @@ function mapRows(
       isActive: rep.isActive,
       leadsAssigned,
       converted,
-      meetings: assignment?.meetings ?? 0,
-      proposals: assignment?.proposals ?? 0,
       callsToday: call?.callsToday ?? 0,
       callsThisWeek: call?.callsThisWeek ?? 0,
       connectedCallsThisWeek: call?.connectedCallsThisWeek ?? 0,

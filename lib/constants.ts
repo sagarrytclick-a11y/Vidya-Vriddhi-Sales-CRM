@@ -10,9 +10,6 @@ export const LEAD_STATUSES = [
   "CONVERTED",
   "NEW",
   "FOLLOW_UP",
-  "CONTACTED",
-  "MEETING",
-  "PROPOSAL",
 ] as const satisfies readonly LeadStatus[];
 
 export const USER_ROLES = [
@@ -22,27 +19,21 @@ export const USER_ROLES = [
 ] as const satisfies readonly UserRole[];
 
 export const STATUS_LABELS: Record<LeadStatus, string> = {
-  NEW: "New",
-  CONTACTED: "Contacted",
-  FOLLOW_UP: "Follow up",
-  MEETING: "Developer meeting",
-  PROPOSAL: "Proposal sent",
-  CONVERTED: "Converted",
   LOST: "Lost",
   NOT_PICKING_CALL: "Not picking call",
   INTERESTED: "Interested",
+  CONVERTED: "Converted",
+  NEW: "New",
+  FOLLOW_UP: "Follow up",
 };
 
 export const STATUS_STYLES: Record<LeadStatus, string> = {
-  NEW: "border-slate-200 bg-slate-50 text-slate-600",
-  CONTACTED: "border-sky-200 bg-sky-50 text-sky-700",
-  FOLLOW_UP: "border-amber-200 bg-amber-50 text-amber-700",
-  MEETING: "border-violet-200 bg-violet-50 text-violet-700",
-  PROPOSAL: "border-orange-200 bg-orange-50 text-orange-700",
-  CONVERTED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   LOST: "border-rose-200 bg-rose-50 text-rose-700",
   NOT_PICKING_CALL: "border-slate-200 bg-slate-100 text-slate-600",
   INTERESTED: "border-teal-200 bg-teal-50 text-teal-700",
+  CONVERTED: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  NEW: "border-slate-200 bg-slate-50 text-slate-600",
+  FOLLOW_UP: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {
@@ -179,12 +170,8 @@ export function normalizeLeadSource(
   return exact ?? LEAD_SOURCE_ALIASES[key] ?? null;
 }
 
-/** Payments can only be recorded once the deal reaches the meeting stage. */
-export const PAYMENT_ELIGIBLE_STATUSES = [
-  "MEETING",
-  "PROPOSAL",
-  "CONVERTED",
-] as const;
+/** Payments can only be recorded once the deal is converted. */
+export const PAYMENT_ELIGIBLE_STATUSES = ["CONVERTED"] as const;
 
 export const PAYMENT_STATUS_LABELS = {
   UNPAID: "Unpaid",

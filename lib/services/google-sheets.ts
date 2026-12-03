@@ -723,8 +723,6 @@ export async function getGoogleSheetReport(options: {
             isActive: rep.isActive,
             leadsAssigned: rep.leadsAssigned,
             converted: rep.converted,
-            meetings: rep.meetings,
-            proposals: rep.proposals,
             callsToday: rep.callsToday,
             callsThisWeek: rep.callsThisWeek,
             connectedCallsThisWeek: rep.connectedCallsThisWeek,

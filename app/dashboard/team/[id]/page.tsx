@@ -127,22 +127,6 @@ export default async function RepPerformancePage({
           href="/dashboard/analytics#rep-performance"
         />
         <StatCard
-          label="Developer meetings"
-          value={performance.meetings}
-          hint="Currently in meeting stage"
-          icon={CalendarClock}
-          tone="violet"
-          href={`/dashboard/leads?assigned=${rep.id}&status=MEETING`}
-        />
-        <StatCard
-          label="Proposals sent"
-          value={performance.proposals}
-          hint="Currently in proposal stage"
-          icon={ArrowUpRight}
-          tone="amber"
-          href={`/dashboard/leads?assigned=${rep.id}&status=PROPOSAL`}
-        />
-        <StatCard
           label="Converted"
           value={performance.converted}
           hint={`${performance.conversionRate}% conversion rate`}

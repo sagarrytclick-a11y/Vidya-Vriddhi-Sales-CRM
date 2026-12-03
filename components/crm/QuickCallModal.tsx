@@ -32,7 +32,7 @@ export function QuickCallModal({
   onLogged: (message: string) => void;
 }) {
   const [status, setStatus] = useState<LeadStatus>(
-    lead?.status === "NEW" ? "CONTACTED" : (lead?.status ?? "CONTACTED"),
+    lead?.status ?? "NEW",
   );
   const [resultStatus, setResultStatus] = useState<string>("Connected");
   const [followUpDate, setFollowUpDate] = useState(

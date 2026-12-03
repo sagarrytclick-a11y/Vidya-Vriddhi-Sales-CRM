@@ -13,7 +13,7 @@ The interface is intentionally minimal: a black canvas, dark `border-slate-200` 
 - **Calling workflow** — one-click `tel:` dialer with a quick call logger, inline status updates, follow-up dates, and a notes/activity drawer.
 - **WhatsApp outreach** — pre-filled sales templates opened through `wa.me`, with a live message preview.
 - **Follow-up queue** — every rep gets a focused "today" list with overdue items highlighted.
-- **Analytics** — per-rep scorecards built from real call logs: calls this week/today, connected calls, unique leads called, meetings, proposals, conversions, follow-ups, stale leads, and stage-change auditing. Open any rep for a 14-day call trend and drill-down.
+- **Analytics** — per-rep scorecards built from real call logs: calls this week/today, connected calls, unique leads called, conversions, follow-ups, stale leads, and stage-change auditing. Open any rep for a 14-day call trend and drill-down.
 - **Team management** — create reps/admins, deactivate accounts, and automatically unassign a deactivated rep's leads.
 - **Secure sessions** — stateless JWT in an HttpOnly, SameSite=Lax cookie; bcrypt password hashing.
 - **Dual interface** — React Server Actions power the UI, and a parallel REST API is available for integrations.
@@ -420,7 +420,7 @@ Users sign in with their **username** (or their email, for accounts that have on
   cityState: string | null;
   category: string | null;
   source: string | null;         // "head": Google My Business, Google Ads, ...
-  status: "NEW" | "CONTACTED" | "FOLLOW_UP" | "MEETING" | "PROPOSAL" | "CONVERTED" | "LOST" | "NOT_PICKING_CALL" | "INTERESTED";
+  status: "LOST" | "NOT_PICKING_CALL" | "INTERESTED" | "CONVERTED" | "NEW" | "FOLLOW_UP";
   assignedTo: ObjectId | null;   // ref User
   followUpDate: Date | null;
   notes: {
@@ -603,11 +603,10 @@ The admin analytics page (`/dashboard/analytics`) is built from **call logs and 
 | Calls this week / today | Entries in `callLogs` made by the rep since Monday / today. |
 | Connected calls | Calls with an outcome in `Connected`, `Callback requested`, `Not interested`, or `Converted`. `No answer`, `Busy`, and `Wrong number` do not count. |
 | Unique leads called | Distinct leads the rep called this week (stops one lead inflating the call count). |
-| Meetings / proposals | Leads currently sitting in `MEETING` / `PROPOSAL`. |
 | Converted | Leads currently in `CONVERTED`, plus conversion rate against assigned leads. |
 | Follow-ups due / overdue | `FOLLOW_UP` leads dated today or earlier than today. |
 | Manual stage changes | `statusHistory` entries this week with `source: "manual"` — stage moves with no call attached. |
-| Contacted without a call | Leads in an advanced stage (`CONTACTED` onward) that have zero call logs. |
+| Contacted without a call | Leads in an advanced stage (`INTERESTED`, `FOLLOW_UP`, `CONVERTED`) that have zero call logs. |
 | Stale leads | Open leads with no call in the last 7 days (never-called leads count). |
 | Last activity | Most recent call logged against any of the rep's leads. |
 | Payments collected | Sum of payment entries credited to this rep (payments received, not deal value). |
@@ -629,7 +628,7 @@ The lead activity drawer also merges notes, calls, payments, and stage changes i
 
 ## Payments & incentives
 
-Payments are recorded **after the developer meeting**. A deal becomes payable once the lead reaches `MEETING`, `PROPOSAL`, or `CONVERTED`; earlier stages show a hint instead of the payment button.
+Payments are recorded **after conversion**. A deal becomes payable once the lead reaches `CONVERTED`; earlier stages show a hint instead of the payment button.
 
 | Field | Notes |
 | --- | --- |
@@ -672,7 +671,7 @@ Rules enforced in the service layer:
 ## Design notes
 
 - Global theme tokens live in `app/globals.css` (`.card`, `.input`, `.btn-primary`, `.badge`, etc.). The Tailwind color scales are remapped for the dark theme there — low steps are dark surfaces, high steps are light text.
-- Sales pipeline: New (slate) → Contacted (sky) → Follow up (amber) → Developer meeting (violet) → Proposal sent (orange) → Converted (emerald) / Lost (rose).
+- Sales pipeline: Lost (rose) · Not picking call (slate) · Interested (teal) · Converted (emerald) · New (slate) · Follow up (amber).
 - WhatsApp actions use `#128C7E` accents; calls use the brand orange.
 - Tables are horizontally scrollable on small screens; the sidebar collapses into a slide-over.
 - Status and assignment controls update optimistically and refresh server data after the mutation.

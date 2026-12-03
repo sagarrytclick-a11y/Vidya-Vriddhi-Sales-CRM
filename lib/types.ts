@@ -1,15 +1,12 @@
 export type UserRole = "SUPER_ADMIN" | "ADMIN" | "SALES_EXEC";
 
 export type LeadStatus =
-  | "NEW"
-  | "CONTACTED"
-  | "FOLLOW_UP"
-  | "MEETING"
-  | "PROPOSAL"
-  | "CONVERTED"
   | "LOST"
   | "NOT_PICKING_CALL"
-  | "INTERESTED";
+  | "INTERESTED"
+  | "CONVERTED"
+  | "NEW"
+  | "FOLLOW_UP";
 
 export interface SessionUser {
   id: string;
@@ -130,8 +127,6 @@ export interface RepPerformance {
   isActive: boolean;
   leadsAssigned: number;
   converted: number;
-  meetings: number;
-  proposals: number;
   callsToday: number;
   callsThisWeek: number;
   connectedCallsThisWeek: number;
