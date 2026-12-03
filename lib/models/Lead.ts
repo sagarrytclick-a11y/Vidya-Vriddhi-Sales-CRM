@@ -10,14 +10,15 @@ import type { LeadStatus, PaymentMode } from "@/lib/types";
 import { LEAD_SOURCES, PAYMENT_MODES } from "@/lib/constants";
 
 const LEAD_STATUS_VALUES = [
-  "NEW",
-  "CONTACTED",
-  "FOLLOW_UP",
-  "MEETING",
-  "PROPOSAL",
-  "CONVERTED",
   "LOST",
   "NOT_PICKING_CALL",
+  "INTERESTED",
+  "CONVERTED",
+  "NEW",
+  "FOLLOW_UP",
+  "CONTACTED",
+  "MEETING",
+  "PROPOSAL",
 ] as const satisfies readonly LeadStatus[];
 
 export type StatusChangeSource = "manual" | "call";

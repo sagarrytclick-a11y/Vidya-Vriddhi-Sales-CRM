@@ -4,14 +4,15 @@ export const SESSION_COOKIE = "crm_session";
 export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export const LEAD_STATUSES = [
-  "NEW",
-  "CONTACTED",
-  "FOLLOW_UP",
-  "MEETING",
-  "PROPOSAL",
-  "CONVERTED",
   "LOST",
   "NOT_PICKING_CALL",
+  "INTERESTED",
+  "CONVERTED",
+  "NEW",
+  "FOLLOW_UP",
+  "CONTACTED",
+  "MEETING",
+  "PROPOSAL",
 ] as const satisfies readonly LeadStatus[];
 
 export const USER_ROLES = [
@@ -29,6 +30,7 @@ export const STATUS_LABELS: Record<LeadStatus, string> = {
   CONVERTED: "Converted",
   LOST: "Lost",
   NOT_PICKING_CALL: "Not picking call",
+  INTERESTED: "Interested",
 };
 
 export const STATUS_STYLES: Record<LeadStatus, string> = {
@@ -40,6 +42,7 @@ export const STATUS_STYLES: Record<LeadStatus, string> = {
   CONVERTED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   LOST: "border-rose-200 bg-rose-50 text-rose-700",
   NOT_PICKING_CALL: "border-slate-200 bg-slate-100 text-slate-600",
+  INTERESTED: "border-teal-200 bg-teal-50 text-teal-700",
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {
