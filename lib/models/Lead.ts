@@ -17,6 +17,7 @@ const LEAD_STATUS_VALUES = [
   "PROPOSAL",
   "CONVERTED",
   "LOST",
+  "NOT_PICKING_CALL",
 ] as const satisfies readonly LeadStatus[];
 
 export type StatusChangeSource = "manual" | "call";

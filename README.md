@@ -419,7 +419,7 @@ Users sign in with their **username** (or their email, for accounts that have on
   cityState: string | null;
   category: string | null;
   source: string | null;         // "head": Google My Business, Google Ads, ...
-  status: "NEW" | "CONTACTED" | "FOLLOW_UP" | "MEETING" | "PROPOSAL" | "CONVERTED" | "LOST";
+  status: "NEW" | "CONTACTED" | "FOLLOW_UP" | "MEETING" | "PROPOSAL" | "CONVERTED" | "LOST" | "NOT_PICKING_CALL";
   assignedTo: ObjectId | null;   // ref User
   followUpDate: Date | null;
   notes: {

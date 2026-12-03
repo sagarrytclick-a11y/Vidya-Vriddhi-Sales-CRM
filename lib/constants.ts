@@ -11,6 +11,7 @@ export const LEAD_STATUSES = [
   "PROPOSAL",
   "CONVERTED",
   "LOST",
+  "NOT_PICKING_CALL",
 ] as const satisfies readonly LeadStatus[];
 
 export const USER_ROLES = [
@@ -27,6 +28,7 @@ export const STATUS_LABELS: Record<LeadStatus, string> = {
   PROPOSAL: "Proposal sent",
   CONVERTED: "Converted",
   LOST: "Lost",
+  NOT_PICKING_CALL: "Not picking call",
 };
 
 export const STATUS_STYLES: Record<LeadStatus, string> = {
@@ -37,6 +39,7 @@ export const STATUS_STYLES: Record<LeadStatus, string> = {
   PROPOSAL: "border-orange-200 bg-orange-50 text-orange-700",
   CONVERTED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   LOST: "border-rose-200 bg-rose-50 text-rose-700",
+  NOT_PICKING_CALL: "border-slate-200 bg-slate-100 text-slate-600",
 };
 
 export const ROLE_LABELS: Record<UserRole, string> = {

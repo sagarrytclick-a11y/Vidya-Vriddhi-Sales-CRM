@@ -7,7 +7,8 @@ export type LeadStatus =
   | "MEETING"
   | "PROPOSAL"
   | "CONVERTED"
-  | "LOST";
+  | "LOST"
+  | "NOT_PICKING_CALL";
 
 export interface SessionUser {
   id: string;
