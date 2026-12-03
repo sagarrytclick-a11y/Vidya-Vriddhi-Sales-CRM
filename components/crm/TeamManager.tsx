@@ -645,8 +645,9 @@ export function TeamManager({
               {removeTarget?.leadsAssigned === 1
                 ? "Their 1 assigned lead"
                 : `Their ${removeTarget?.leadsAssigned ?? 0} assigned leads`}{" "}
-              will become unassigned. Notes, calls, payments, and status history
-              on leads are kept.
+              will become unassigned; their lead status stays exactly as it
+              is. Notes, calls, payments, and status history on leads are
+              kept.
             </p>
           </div>
           <p className="text-xs leading-5 text-slate-500">

@@ -180,6 +180,8 @@ export async function deleteUser(
 
   assertCanManageTarget(actor, target.role);
 
+  // Unassign their leads only; each lead's status (and everything else)
+  // stays exactly as it was.
   await Lead.updateMany(
     { assignedTo: target._id },
     { $set: { assignedTo: null } },
